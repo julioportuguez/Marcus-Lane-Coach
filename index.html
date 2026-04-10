@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marcus Lane · Executive Coach & Business Strategist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f5f2ee;
+      color: #1a1814;
+      overflow-x: hidden;
+    }
+    .serif { font-family: 'Playfair Display', serif; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 64px;
+      border-bottom: 1px solid rgba(26,24,20,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245,242,238,0.96);
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .nav-links { display: flex; gap: 40px; }
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(26,24,20,0.45);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: #1a1814; }
+    .nav-cta {
+      padding: 12px 28px;
+      background: #1a1814;
+      color: #f5f2ee;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+    .nav-cta:hover { background: #2d2920; }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 88vh;
+    }
+    .hero-left {
+      padding: 80px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(26,24,20,0.1);
+    }
+    .hero-tag {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(26,24,20,0.4);
+      margin-bottom: 48px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 72px;
+      font-weight: 400;
+      line-height: 1.0;
+      color: #1a1814;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: #8b7355;
+    }
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .hero-desc {
+      font-size: 13px;
+      color: rgba(26,24,20,0.5);
+      line-height: 1.9;
+      max-width: 280px;
+    }
+    .hero-scroll {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(26,24,20,0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-scroll::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: rgba(26,24,20,0.3);
+    }
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 80px 64px;
+      background: #f0ece6;
+      position: relative;
+      overflow: hidden;
+    }
+    .portrait-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.07;
+    }
+    .portrait-circle {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 90px solid #1a1814;
+    }
+    .hero-right-content { position: relative; z-index: 1; }
+    .stat-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 104px;
+      font-weight: 400;
+      color: #1a1814;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(26,24,20,0.4);
+    }
+
+    /* MARQUEE */
+    .marquee-bar {
+      padding: 16px 0;
+      border-top: 1px solid rgba(26,24,20,0.1);
+      border-bottom: 1px solid rgba(26,24,20,0.1);
+      overflow: hidden;
+      white-space: nowrap;
+      background: #1a1814;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 22s linear infinite;
+    }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(245,242,238,0.45);
+      margin: 0 32px;
+      display: inline;
+    }
+    .marquee-dot { color: #8b7355; margin: 0 8px; }
+
+    /* SERVICES */
+    .services {
+      padding: 96px 64px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 96px;
+    }
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(26,24,20,0.35);
+      padding-top: 8px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(26,24,20,0.1);
+    }
+    .service-item {
+      background: #f5f2ee;
+      padding: 40px 36px;
+      transition: background 0.3s;
+    }
+    .service-item:hover { background: #f0ece6; }
+    .service-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      color: rgba(26,24,20,0.25);
+      margin-bottom: 24px;
+    }
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: #1a1814;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .service-desc {
+      font-size: 12px;
+      color: rgba(26,24,20,0.45);
+      line-height: 1.9;
+      margin-bottom: 24px;
+    }
+    .service-price {
+      font-size: 13px;
+      font-weight: 500;
+      color: #8b7355;
+      letter-spacing: 1px;
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(26,24,20,0.1);
+    }
+    .about-left {
+      padding: 96px 64px;
+      background: #1a1814;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .about-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      font-style: italic;
+      font-weight: 400;
+      color: #f5f2ee;
+      line-height: 1.5;
+      margin-bottom: 40px;
+      opacity: 0.9;
+    }
+    .about-name {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(245,242,238,0.4);
+    }
+    .about-right {
+      padding: 96px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .about-body {
+      font-size: 14px;
+      color: rgba(26,24,20,0.6);
+      line-height: 2;
+      margin-bottom: 40px;
+    }
+    .about-body strong { color: #1a1814; font-weight: 500; }
+    .btn-outline {
+      padding: 16px 40px;
+      background: transparent;
+      border: 1px solid rgba(26,24,20,0.3);
+      color: #1a1814;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s;
+      display: inline-block;
+      width: fit-content;
+    }
+    .btn-outline:hover { background: #1a1814; color: #f5f2ee; border-color: #1a1814; }
+
+    /* LOGOS */
+    .logos {
+      padding: 64px;
+      border-top: 1px solid rgba(26,24,20,0.1);
+      border-bottom: 1px solid rgba(26,24,20,0.1);
+    }
+    .logos-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(26,24,20,0.3);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .logos-row {
+      display: flex;
+      justify-content: center;
+      gap: 64px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo-item {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(26,24,20,0.2);
+      font-weight: 500;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 120px 64px;
+      text-align: center;
+      background: #f0ece6;
+    }
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 400;
+      color: #1a1814;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+    .cta-title em { font-style: italic; color: #8b7355; }
+    .cta-sub {
+      font-size: 13px;
+      color: rgba(26,24,20,0.45);
+      margin-bottom: 48px;
+      letter-spacing: 0.5px;
+    }
+    .btn-dark {
+      padding: 18px 56px;
+      background: #1a1814;
+      color: #f5f2ee;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+    .btn-dark:hover { background: #2d2920; }
+
+    /* FOOTER */
+    footer {
+      padding: 32px 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(26,24,20,0.1);
+    }
+    .footer-logo {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(26,24,20,0.3);
+    }
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(26,24,20,0.25);
+      letter-spacing: 0.5px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 56px 24px; }
+      .hero-title { font-size: 48px; }
+      .hero-right { padding: 56px 24px; min-height: 280px; }
+      .stat-big { font-size: 72px; }
+      .services { grid-template-columns: 1fr; gap: 40px; padding: 64px 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; }
+      .about-left, .about-right { padding: 64px 24px; }
+      .about-quote { font-size: 26px; }
+      .logos { padding: 48px 24px; }
+      .logos-row { gap: 32px; }
+      .cta { padding: 80px 24px; }
+      .cta-title { font-size: 38px; }
+      footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">Marcus Lane</div>
+    <div class="nav-links">
+      <a href="#services">Work</a>
+      <a href="#about">Method</a>
+      <a href="#cta">Results</a>
+    </div>
+    <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Book a Call</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div>
+        <p class="hero-tag">Executive Coach · Business Strategist</p>
+        <h1 class="hero-title serif">Build the<br>business you<br><em>actually</em><br>deserve.</h1>
+      </div>
+      <div class="hero-bottom">
+        <p class="hero-desc">I work with founders and executives who are tired of advice and ready for transformation.</p>
+        <span class="hero-scroll">Scroll</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="portrait-bg"><div class="portrait-circle"></div></div>
+      <div class="hero-right-content">
+        <div class="stat-big serif">94%</div>
+        <p class="stat-label">Client revenue growth · avg. first year</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span class="marquee-item">Executive Coaching</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Business Strategy</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Leadership Development</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Revenue Scaling</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Team Performance</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Executive Coaching</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Business Strategy</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Leadership Development</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Revenue Scaling</span><span class="marquee-dot">◆</span>
+      <span class="marquee-item">Team Performance</span><span class="marquee-dot">◆</span>
+    </div>
+  </div>
+
+  <section class="services" id="services">
+    <p class="section-label">Services</p>
+    <div class="services-grid">
+      <div class="service-item">
+        <p class="service-num">01</p>
+        <h3 class="service-name serif">1:1 Executive<br>Coaching</h3>
+        <p class="service-desc">Intensive weekly sessions designed to unlock your leadership potential and accelerate growth.</p>
+        <span class="service-price">From $2,400/mo</span>
+      </div>
+      <div class="service-item">
+        <p class="service-num">02</p>
+        <h3 class="service-name serif">90-Day Business<br>Intensive</h3>
+        <p class="service-desc">A complete strategic overhaul of your operations, team, and revenue model.</p>
+        <span class="service-price">$18,000</span>
+      </div>
+      <div class="service-item">
+        <p class="service-num">03</p>
+        <h3 class="service-name serif">Team Performance<br>Workshop</h3>
+        <p class="service-desc">Full-day immersive sessions that realign your team around a singular vision.</p>
+        <span class="service-price">From $4,500/day</span>
+      </div>
+      <div class="service-item">
+        <p class="service-num">04</p>
+        <h3 class="service-name serif">Strategy<br>Advisory</h3>
+        <p class="service-desc">On-demand strategic guidance for critical decisions, fundraising, and pivots.</p>
+        <span class="service-price">$500/hour</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="about" id="about">
+    <div class="about-left">
+      <p class="about-quote serif">"Most coaches give you frameworks. I give you the hard conversation you've been avoiding."</p>
+      <p class="about-name">— Marcus Lane</p>
+    </div>
+    <div class="about-right">
+      <p class="section-label" style="margin-bottom:32px">About</p>
+      <p class="about-body">With <strong>15 years</strong> of experience advising founders from seed stage to Series C, Marcus brings a rare combination of operational depth and psychological insight. His clients have collectively raised over <strong>$240M</strong> and built companies across 18 countries.</p>
+      <button class="btn-outline">Read Full Story</button>
+    </div>
+  </div>
+
+  <div class="logos">
+    <p class="logos-label">Clients have been featured in</p>
+    <div class="logos-row">
+      <span class="logo-item">Forbes</span>
+      <span class="logo-item">TechCrunch</span>
+      <span class="logo-item">WSJ</span>
+      <span class="logo-item">Fast Company</span>
+      <span class="logo-item">Inc.</span>
+    </div>
+  </div>
+
+  <section class="cta" id="cta">
+    <h2 class="cta-title serif">Ready to stop<br>playing <em>small?</em></h2>
+    <p class="cta-sub">Limited to 6 clients per quarter. Applications reviewed personally.</p>
+    <button class="btn-dark">Apply to Work Together</button>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Marcus Lane</div>
+    <div class="footer-copy">© 2024 Marcus Lane Consulting · New York</div>
+  </footer>
+
+</body>
+</html>
